@@ -2,7 +2,8 @@ package arn.roub.krabot.infrastructure.adapter.out.notification;
 
 import arn.roub.krabot.shared.exception.NotificationException;
 import arn.roub.krabot.shared.exception.RateLimitException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,7 +27,7 @@ import java.util.Optional;
 public class DiscordWebhookClient {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DiscordWebhookClient.class);
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new JsonMapper();
     private static final String X_RATE_LIMIT_REMAINING = "x-ratelimit-remaining";
     private static final String X_RATE_LIMIT_RESET = "x-ratelimit-reset";
 

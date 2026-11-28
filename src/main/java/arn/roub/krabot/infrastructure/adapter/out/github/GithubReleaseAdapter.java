@@ -3,8 +3,9 @@ package arn.roub.krabot.infrastructure.adapter.out.github;
 import arn.roub.krabot.domain.model.ReleaseVersion;
 import arn.roub.krabot.domain.port.out.GithubReleasePort;
 import arn.roub.krabot.shared.exception.GithubApiException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +27,7 @@ public class GithubReleaseAdapter implements GithubReleasePort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GithubReleaseAdapter.class);
     private static final String GITHUB_API_URL = "https://api.github.com/repos/arnaudroubinet/krabotnotif/releases/latest";
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new JsonMapper();
 
     private final HttpClient httpClient;
     private final HttpRequest latestReleaseRequest;
@@ -86,7 +87,7 @@ public class GithubReleaseAdapter implements GithubReleasePort {
                 throw new GithubApiException("GitHub API response missing 'tag_name' field");
             }
 
-            String tag = tagNode.asText();
+            String tag = tagNode.asString();
             LOGGER.debug("Retrieved latest GitHub release tag: {}", tag);
 
             return ReleaseVersion.of(tag);
